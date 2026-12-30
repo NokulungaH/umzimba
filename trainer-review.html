@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trainer review | Umzimba</title>
+  <meta name="description" content="A checklist for a qualified trainer to review the Umzimba exercise instructions.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <style>
+    .rv { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+    .rv h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; margin: 0 0 12px; }
+    .rv .bar { position: sticky; top: 0; z-index: 2; background: var(--blue); color: #fff; padding: 12px 16px; margin: 20px -16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .rv button { font: 600 1rem var(--font-body); min-height: 44px; padding: 0 16px; border: 0; background: var(--yellow); color: var(--ink); cursor: pointer; }
+    .rv .item { background: #fff; border: 1px solid var(--rule); padding: 16px; margin: 0 0 14px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 16px; break-inside: avoid; }
+    .rv .item h2 { margin: 0 0 4px; font-size: 1.5rem; }
+    .rv .item svg { width: 100%; height: auto; }
+    .rv ol { padding-left: 20px; margin: 8px 0; list-style: decimal; }
+    .rv fieldset { border: 0; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .rv fieldset label { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .rv input[type=radio] { width: 20px; height: 20px; }
+    .rv textarea, .rv input[type=text] { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--ink-soft); }
+    .rv .who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .rv .item, .rv .who { grid-template-columns: minmax(0, 1fr); } .rv .fig { max-width: 260px; } }
+    @media print { .rv .bar { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="rv">
+    <h1>Trainer review</h1>
+    <p>Thank you for checking Umzimba. For each exercise, please check that the steps are correct and safe for a beginner training alone, that the drawing matches, and that the level is right. Your answers are saved on this device. When you are done, copy them and send them back.</p>
+    <div class="who">
+      <label>Your name<input type="text" id="who" autocomplete="name"></label>
+      <label>Your qualification<input type="text" id="qual"></label>
+    </div>
+    <div class="bar"><span id="count" role="status"></span><button type="button" id="copy">Copy my answers</button></div>
+    <div id="items"></div>
+    <label for="out">Your answers</label>
+    <textarea id="out" rows="8" readonly></textarea>
+  </main>
+  <script src="js/body-paths.js?v=3"></script>
+  <script src="js/figure.js?v=3"></script>
+  <script src="js/exercises.js?v=3"></script>
+  <script src="js/review.js?v=3"></script>
+</body>
+</html>

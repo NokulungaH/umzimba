@@ -71,7 +71,7 @@
     'Swinging the weight up. If you need to swing, go lighter.');
   add('pike-push-up', 'Pike push-up', 'shoulders', 'triceps chest', '', 2,
     { a: { pin: 'ankle', at: [110, 11], shin: 65, thigh: 65, torso: -40, hand: [208, 4], foot: -40 }, b: { pin: 'ankle', at: [110, 11], shin: 52, thigh: 52, torso: -58, hand: [208, 4], foot: -50 }, props: MAT },
-    ['Start in a push-up position, then walk your feet in and lift your hips high.', 'Bend your elbows and lower the top of your head towards the floor.', 'Push back up, keeping your hips high.'],
+    ['Start in a push-up position, then walk your feet in and lift your hips high.', 'Bend your elbows and slowly lower the top of your head towards the floor, without touching it hard.', 'Push back up, keeping your hips high.'],
     'Letting it turn into a normal push-up. Your hips stay above your shoulders.');
   add('front-raise', 'Front raise', 'shoulders', 'chest', 'dumbbell', 1,
     { a: S({ ua: -84, fa: -82 }), b: S({ ua: 0, fa: 2 }), held: 'dumbbell' },
@@ -80,7 +80,7 @@
   add('overhead-press', 'Barbell overhead press', 'shoulders', 'triceps traps abs', 'barbell', 2,
     { a: S({ ua: -55, fa: 88 }), b: S({ ua: 88, fa: 90 }), held: 'barbell' },
     ['Hold the bar at the front of your shoulders with your elbows just ahead of it.', 'Press the bar straight up, moving your head back slightly to let it pass.', 'Finish with the bar over the middle of your feet, then lower it.'],
-    'Arching your lower back. Squeeze your glutes as you press.');
+    'Arching your lower back. Squeeze your glutes, and lift inside a rack with safety bars when you go heavier.');
   add('face-pull', 'Cable face pull', 'shoulders back', 'traps biceps', 'cable', 2,
     { a: S({ at: [120, 5], hand: [175, 148], bend: 1 }), b: S({ at: [120, 5], torso: 93, hand: [140, 158], bend: 1 }), props: [['post', 284, 210, 172], ['cable', 284, 172]], held: 'handle' },
     ['Set the cable at head height with a rope and step back with straight arms.', 'Pull the rope towards your face, with your elbows high and wide.', 'Squeeze behind your shoulders, then return slowly.'],
@@ -101,7 +101,7 @@
     'Leaning back at the top. Use less weight and stand tall.');
   add('band-curl', 'Band curl', 'biceps', 'forearms', 'band', 1,
     { a: S({}), b: S({ ua: -86, fa: 55 }), props: [['bandfoot']] },
-    ['Stand on the middle of the band and hold an end in each hand.', 'Curl your hands up to your shoulders.', 'Lower slowly, keeping tension on the band.'],
+    ['Check the band for tears, stand on the middle of it and hold an end in each hand.', 'Curl your hands up to your shoulders.', 'Lower slowly, keeping tension on the band.'],
     'Letting the band snap you back down. The lowering counts too.');
   const hang = { pin: 'hand', at: [170, 185], torso: 90, ua: 90, fa: 90, thigh: 86, shin: 32, foot: -50 };
   add('chin-up', 'Chin-up', 'biceps back', 'forearms abs', 'bar', 3,
@@ -142,7 +142,7 @@
     'Rounding your shoulders. Keep your chest up and shoulders back.');
   add('dead-hang', 'Dead hang', 'forearms', 'back shoulders', 'bar', 1,
     { hold: true, a: { ...hang, thigh: 91, shin: 40 }, b: hang, props: [['bar', 170, 185]] },
-    ['Hold the bar with both hands, palms facing away.', 'Lift your feet and hang with straight arms.', 'Hold for as long as your grip is comfortable, then step down.'],
+    ['Use a fixed bar that can hold your weight. Hold it with both hands, palms facing away.', 'Lift your feet and hang with straight arms.', 'Hold for as long as your grip is comfortable, then step down.'],
     'Dropping off the bar. Use a step so your feet can find the floor.');
   add('reverse-curl', 'Reverse curl', 'forearms', 'biceps', 'barbell', 2,
     { a: S({ ua: -88, fa: -80 }), b: S({ ua: -86, fa: 40 }), held: 'barbell' },
@@ -210,7 +210,7 @@
   add('pull-up', 'Pull-up', 'back', 'biceps forearms traps', 'bar', 3,
     { view: 'back', a: { pin: 'hip', at: [160, 92], thigh: 90, shin: 90, ua: 80, fa: 80, grip: [40, 196] }, b: { pin: 'hip', at: [160, 125], thigh: 90, shin: 90, ua: 80, fa: 80, grip: [40, 196] }, props: [['barfront', 80, 196, 160]] },
     ['Hold the bar with palms facing away, hands wider than your shoulders.', 'Pull your elbows down towards your ribs until your chin clears the bar.', 'Lower slowly to straight arms.'],
-    'Doing half repetitions. Use a band under your feet if you need help.');
+    'Doing half repetitions. If you cannot do one yet, step up on a box and lower yourself slowly.');
   add('lat-pulldown', 'Lat pulldown', 'back', 'biceps forearms', 'cable', 1,
     { a: { pin: 'hip', at: [140, 52], torso: 93, thigh: 174, shin: 90, hand: [157, 158] }, b: { pin: 'hip', at: [140, 52], torso: 98, thigh: 174, shin: 90, hand: [154, 112] }, props: [['box', 116, 0, 44, 40], ['box', 164, 60, 26, 8], ['post', 236, 236, 230], ['cable', 158, 236]], held: 'handle' },
     ['Sit with your thighs under the pad and hold the bar wider than your shoulders.', 'Pull the bar to your upper chest, leading with your elbows.', 'Let it rise slowly until your arms are straight.'],
@@ -226,7 +226,7 @@
   const inv = { pin: 'ankle', at: [235, 8], foot: 85, hand: [103, 92] };
   add('inverted-row', 'Inverted row', 'back', 'biceps traps', 'bar', 2,
     { a: { ...inv, shin: 168, thigh: 168, torso: 168 }, b: { ...inv, shin: 152, thigh: 152, torso: 152 }, props: [['lowbar', 103, 92]] },
-    ['Set a bar at about waist height and lie underneath it with your heels on the floor.', 'Hold the bar, keep your body straight and pull your chest up to it.', 'Lower slowly. A higher bar makes it easier.'],
+    ['Set a fixed bar at about waist height, check that it cannot roll or tip, and lie underneath it with your heels on the floor.', 'Hold the bar, keep your body straight and pull your chest up to it.', 'Lower slowly. A higher bar makes it easier.'],
     'Hips dropping. Stay as stiff as a plank.');
   add('barbell-row', 'Barbell bent-over row', 'back', 'biceps lowerback traps', 'barbell', 2,
     { a: S({ ...hinge, ua: -88, fa: -90 }), b: S({ ...hinge, ua: -162, fa: -78 }), held: 'barbell' },
@@ -238,7 +238,7 @@
     'Rocking back and forth. Only your arms and shoulders should move much.');
   add('band-row', 'Band row', 'back', 'biceps traps', 'band', 1,
     { a: S({ at: [120, 5], ua: -22, fa: -14 }), b: S({ at: [120, 5], ua: -135, fa: 2 }), props: [['post', 284, 160, 118], ['band', 284, 118]] },
-    ['Fix the band in front of you at chest height and step back until it is snug.', 'Pull your elbows back past your sides.', 'Return slowly with your chest up.'],
+    ['Fix the band in front of you at chest height to something that cannot move and step back until it is snug.', 'Pull your elbows back past your sides.', 'Return slowly with your chest up.'],
     'Shrugging your shoulders. Keep them away from your ears.');
 
   /* ================= LOWER BACK ================= */
@@ -252,7 +252,7 @@
     'Tilting your hips. Imagine balancing a cup of tea on your back.');
   add('good-morning', 'Barbell good morning', 'lowerback hamstrings', 'glutes', 'barbell', 3,
     { a: S({ ua: -112, fa: 108 }), b: S({ shin: 86, thigh: 112, torso: 22, ua: -180, fa: 42 }), held: 'barbell-back' },
-    ['Rest a light bar across your upper back.', 'Push your hips back and lean forward with a flat back.', 'Squeeze your glutes to stand up tall.'],
+    ['Rest a light bar across your upper back, not on your neck.', 'Push your hips back and lean forward with a flat back.', 'Squeeze your glutes to stand up tall.'],
     'Using heavy weight. Learn it with an empty bar.');
   add('deadlift', 'Barbell deadlift', 'lowerback glutes hamstrings', 'quads traps forearms', 'barbell', 3,
     { a: S({ shin: 66, thigh: 155, torso: 22, ua: -94, fa: -92 }), b: S({ ua: -86, fa: -88 }), held: 'barbell' },
@@ -266,12 +266,12 @@
     'Arching your lower back at the top. Stop when you are straight.');
   add('hip-thrust', 'Barbell hip thrust', 'glutes', 'hamstrings quads', 'barbell bench', 2,
     { a: { pin: 'shoulder', at: [112, 58], torso: 140, toe: [212, 5], ua: -22, fa: -28 }, b: { pin: 'shoulder', at: [112, 58], torso: 180, toe: [212, 5], ua: 14, fa: 8, head: -24 }, props: [['bench', 50, 44, 66]], held: 'barbell-hip' },
-    ['Sit against the bench with the bar over your hips. Use a pad or towel under it.', 'Push through your heels and lift until your hips are level with your knees.', 'Pause, then lower.'],
+    ['Put the bench against a wall so it cannot slide, and sit against it with the bar over your hips. Use a pad or towel under it.', 'Push through your heels and lift until your hips are level with your knees.', 'Pause, then lower.'],
     'Pushing from your toes. Your shins should be upright at the top.');
   add('kettlebell-swing', 'Kettlebell swing', 'glutes hamstrings', 'lowerback shoulders', 'kettlebell', 2,
     { time: 2, a: S({ shin: 82, thigh: 126, torso: 26, ua: -122, fa: -126, kb: -140 }), b: S({ ua: -4, fa: 0, kb: 0 }), held: 'kettlebell' },
     ['Hold the kettlebell with both hands and swing it back between your legs.', 'Snap your hips forward so the bell floats to chest height.', 'Let it fall and push your hips back again.'],
-    'Squatting and lifting with your arms. The power comes from your hips.');
+    'Rounding your back or lifting with your arms. Keep your back flat and let your hips do the work.');
   add('donkey-kick', 'Donkey kick', 'glutes', 'hamstrings', '', 1,
     { a: fours({}), b: fours({ thigh: -4, shin: -88 }), props: MAT },
     ['Kneel on all fours.', 'Keep one knee bent and push that foot up towards the ceiling.', 'Lower without touching the floor and repeat, then swap sides.'],
@@ -294,7 +294,7 @@
     'Letting the weight pull you forward. Keep it close.');
   add('back-squat', 'Barbell back squat', 'quads glutes', 'hamstrings lowerback', 'barbell', 2,
     { a: S({ ua: -112, fa: 108 }), b: S({ ...low, ua: -146, fa: 74 }), held: 'barbell-back' },
-    ['Rest the bar across your upper back and step out of the rack.', 'Squat until your thighs are about level with the floor.', 'Drive up through your whole foot.'],
+    ['Rest the bar across your upper back, not on your neck, and step out of the rack.', 'Squat until your thighs are about level with the floor.', 'Drive up through your whole foot.'],
     'Heels lifting. Use a rack with safety bars when you go heavier.');
   const lungeUp = { pin: 'ankle', at: [180, 5], shin: 90, thigh: 90, torso: 90, thigh2: 90, shin2: 90, foot: 0, foot2: 0 };
   const lungeDn = { pin: 'ankle', at: [180, 5], shin: 88, thigh: 172, torso: 88, thigh2: 82, shin2: -4, foot: 0, foot2: -68 };
@@ -310,7 +310,7 @@
   add('bulgarian-split-squat', 'Bulgarian split squat', 'quads glutes', 'hamstrings', 'dumbbell bench', 3,
     { a: { ...bss, shin: 87, thigh: 108, torso: 84 }, b: { ...bss, shin: 78, thigh: 162, torso: 76 }, props: [['bench', 56, 44, 60]], held: 'suitcase' },
     ['Stand a step in front of a bench and rest the top of your back foot on it.', 'Lower straight down until your front thigh is about level.', 'Push through your front foot to stand. Swap sides.'],
-    'Standing too close to the bench. Hop forward until your front heel stays down.');
+    'Standing too close to the bench. Put the weights down, step further forward and start again, so your front heel stays down.');
   add('wall-sit', 'Wall sit', 'quads', 'glutes calves', '', 1,
     { hold: true, a: { pin: 'hip', at: [121, 76], torso: 90, toe: [165, 5], ua: -90, fa: -88 }, b: { pin: 'hip', at: [121, 48], torso: 90, toe: [165, 5], ua: -84, fa: -40 }, props: [['wall', 100]] },
     ['Lean your back against a wall and walk your feet out.', 'Slide down until your thighs are level with the floor.', 'Hold and breathe. Start with 20 seconds.'],

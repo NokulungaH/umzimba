@@ -12,6 +12,7 @@ A phone app is planned later, once the user is happy with the website; wait for 
 - **People:** aimed at South Africans. Three brown skin tones, natural hair (afro, puff, braids, fade, beard) and
   fuller builds, varied per exercise in `js/figure.js` (BUILD, cast). The Female/Male switch changes the map and every drawing.
   `js/app.js` reshapes the open-source map outlines (SHAPE). Keep people respectful and varied, never caricatures.
+- `trainer-review.html` (not linked from the site) is the form a qualified trainer fills in and sends back.
 - **Not reviewed by a trainer yet.** The footer says so; keep that until it is true.
 
 ## How it is built
