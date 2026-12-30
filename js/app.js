@@ -53,16 +53,54 @@
   const writeHash = () => history.replaceState(null, '', hash());
 
   /* ---------- body map ---------- */
+  // Reshapes the open-source outlines: fuller hips, thighs and bust for the woman, a broader man.
+  // Each bump is [height from the top (0 to 1), spread, how much wider].
+  const SHAPE = {
+    female: [[0.515, 0.075, 0.24], [0.62, 0.07, 0.13], [0.27, 0.035, 0.05], [0.4, 0.035, -0.04], [0.78, 0.05, 0.1]],
+    male: [[0.24, 0.07, 0.06], [0.55, 0.09, 0.09], [0.78, 0.05, 0.08]]
+  };
+  const shaped = {};
+  function reshape(key, svg) {
+    if (shaped[key]) return shaped[key];
+    const b = svg.firstChild.getBBox(), c = b.x + b.width / 2, W = b.width * 0.2;
+    const out = {};
+    svg.querySelectorAll('path').forEach((p) => {
+      const slug = p.parentNode.dataset.slug, len = p.getTotalLength(), steps = Math.max(10, Math.min(90, Math.round(len / 9)));
+      let d = '';
+      for (let i = 0; i < steps; i++) {
+        const q = p.getPointAtLength(len * i / steps), y = (q.y - b.y) / b.height, off = q.x - c;
+        const amp = SHAPE[state.body].reduce((s, [at, w, k]) => s + k * Math.exp(-(((y - at) / w) ** 2)), 0);
+        const x = q.x + Math.sign(off) * amp * Math.min(Math.abs(off), W);
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + q.y.toFixed(1);
+      }
+      (out[slug] = out[slug] || []).push(d + 'Z');
+    });
+    return (shaped[key] = out);
+  }
   function drawMaps() {
+    Figure.setBody(state.body);
     ['Front', 'Back'].forEach((side) => {
-      const paths = window.BODY_PATHS[state.body + side];
-      $('map-' + side.toLowerCase()).innerHTML = '<svg><g>' + Object.entries(paths).map(([slug, list]) =>
-        `<g class="${SLUG[slug] ? 'muscle' : slug === 'hair' ? 'map-hair' : 'plain'}"${SLUG[slug] ? ` data-muscle="${SLUG[slug]}"` : ''}>${list.map((d) => `<path d="${d}"/>`).join('')}</g>`).join('') + '</g></svg>';
-      const svg = $('map-' + side.toLowerCase()).firstChild, b = svg.firstChild.getBBox();
+      const key = state.body + side, box = $('map-' + side.toLowerCase());
+      const draw = (paths) => { box.innerHTML = '<svg><g>' + Object.entries(paths).map(([slug, list]) =>
+        `<g data-slug="${slug}" class="${SLUG[slug] ? 'muscle' : slug === 'hair' ? 'map-hair' : 'plain'}"${SLUG[slug] ? ` data-muscle="${SLUG[slug]}"` : ''}>${list.map((d) => `<path d="${d}"/>`).join('')}</g>`).join('') + '</g></svg>'; return box.firstChild; };
+      let svg = draw(window.BODY_PATHS[key]);
+      svg = draw(reshape(key, svg));
+      if (state.body === 'female') addAfro(svg, side);
+      const b = svg.firstChild.getBBox();
       svg.setAttribute('viewBox', `${b.x - 6} ${b.y - 6} ${b.width + 12} ${b.height + 12}`);
     });
     document.querySelectorAll('[data-body]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.body === state.body));
     paintMap();
+  }
+  // The original outline has long straight hair; ours has a natural afro.
+  function addAfro(svg, side) {
+    const old = svg.querySelector('[data-slug=hair]'), neck = svg.querySelector('[data-slug=neck]').getBBox();
+    const cx = neck.x + neck.width / 2;
+    old.innerHTML = '';
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'map-hair');
+    g.innerHTML = `<ellipse cx="${cx}" cy="122" rx="110" ry="106"/>` + (side === 'Front' ? `<ellipse class="plain" cx="${cx}" cy="164" rx="70" ry="80"/>` : '');
+    if (side === 'Front') svg.firstChild.prepend(g); else svg.firstChild.append(g);
   }
   function paintMap(hover) {
     document.querySelectorAll('#maps .muscle').forEach((g) => {
@@ -175,7 +213,7 @@
   $('maps').addEventListener('click', (e) => { const g = e.target.closest('.muscle'); if (g) pickMuscle(g.dataset.muscle); });
   $('maps').addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const g = e.target.closest('.muscle'); paintMap(g && g.dataset.muscle); });
   $('maps').addEventListener('pointerleave', () => paintMap());
-  document.querySelectorAll('[data-body]').forEach((b) => b.addEventListener('click', () => { state.body = b.dataset.body; store.set('body', state.body); drawMaps(); }));
+  document.querySelectorAll('[data-body]').forEach((b) => b.addEventListener('click', () => { state.body = b.dataset.body; store.set('body', state.body); drawMaps(); render(); }));
   $('equip').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     const k = b.dataset.equip;

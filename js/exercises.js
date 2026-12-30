@@ -103,9 +103,9 @@
     { a: S({}), b: S({ ua: -86, fa: 55 }), props: [['bandfoot']] },
     ['Stand on the middle of the band and hold an end in each hand.', 'Curl your hands up to your shoulders.', 'Lower slowly, keeping tension on the band.'],
     'Letting the band snap you back down. The lowering counts too.');
-  const hang = { pin: 'hand', at: [170, 190], torso: 90, ua: 90, fa: 90, thigh: 86, shin: 32, foot: -50 };
+  const hang = { pin: 'hand', at: [170, 185], torso: 90, ua: 90, fa: 90, thigh: 86, shin: 32, foot: -50 };
   add('chin-up', 'Chin-up', 'biceps back', 'forearms abs', 'bar', 3,
-    { a: hang, b: { ...hang, ua: -50, fa: 102, torso: 97 }, props: [['bar', 170, 190]] },
+    { a: hang, b: { ...hang, ua: -50, fa: 102, torso: 97 }, props: [['bar', 170, 185]] },
     ['Hang from the bar with palms facing you, hands at shoulder width.', 'Pull your elbows down until your chin is over the bar.', 'Lower all the way to straight arms.'],
     'Kicking your legs. If you cannot do one yet, step up and lower yourself slowly instead.');
 
@@ -141,7 +141,7 @@
     ['Pick up a heavy weight in each hand and stand tall.', 'Walk slowly with small, steady steps.', 'Carry for 20 to 40 seconds, then put the weights down safely.'],
     'Rounding your shoulders. Keep your chest up and shoulders back.');
   add('dead-hang', 'Dead hang', 'forearms', 'back shoulders', 'bar', 1,
-    { hold: true, a: { ...hang, thigh: 91, shin: 40 }, b: hang, props: [['bar', 170, 190]] },
+    { hold: true, a: { ...hang, thigh: 91, shin: 40 }, b: hang, props: [['bar', 170, 185]] },
     ['Hold the bar with both hands, palms facing away.', 'Lift your feet and hang with straight arms.', 'Hold for as long as your grip is comfortable, then step down.'],
     'Dropping off the bar. Use a step so your feet can find the floor.');
   add('reverse-curl', 'Reverse curl', 'forearms', 'biceps', 'barbell', 2,
