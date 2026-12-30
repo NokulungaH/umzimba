@@ -1,69 +1,32 @@
-# CLAUDE.md: Prospect demo site
+# CLAUDE.md: Umzimba, a free exercise finder
 
-This repo is a **concept/demo website** built for a potential client. It is hosted on
-GitHub Pages so the prospect can view it at a shareable link. Read this file fully
-before making changes.
+The user's own idea (not a client demo, so no banner). Visitors tap a muscle, say what
+equipment they have, and see exercises with moving illustrations. It must stay free.
+A phone app is planned later, once the user is happy with the website; wait for their instructions.
 
-## Project facts (fill these in for each prospect)
+## Project facts
+- **Name:** Umzimba (isiZulu for "body"), a working name chosen by Claude at the user's request.
+- **Site type:** tool. The first screen is the working tool; there is no marketing page.
+- **Look:** a painted sports hall floor. Court blue panel with line markings, orange = main muscle,
+  yellow = helping muscle, square corners, Barlow Condensed headings with Barlow text.
+- **Not reviewed by a trainer yet.** The footer says so; keep that until it is true.
 
-- **Business name:** TODO
-- **Industry / what they do:** TODO
-- **Location / service area:** TODO
-- **Phone / email to display:** TODO (use the business's public details only)
-- **Brand colors:** TODO (hex values; otherwise derive a palette from their logo or storefront)
-- **Tone:** TODO (e.g. warm and local, premium, playful, no-nonsense)
-- **Key goal of the site:** TODO (e.g. get calls, book appointments, show menu)
+## How it is built
+- Plain HTML, CSS and JavaScript. No build step, no libraries, relative paths only.
+- `js/exercises.js`: the library. One `add(...)` call per exercise.
+- `js/figure.js`: draws and animates the figures from joint angles. Conventions are at the top of the file.
+  Always look at start, middle and finish of a new drawing in the browser.
+- `js/body-paths.js`: body map outlines, MIT licence (see `assets/LICENSE-body-map.txt`; keep the credit).
+- `js/app.js`: map, filters, details, saved list. Choices live in the address (`#muscle=chest&have=dumbbell`)
+  and equipment, body and saved exercises in localStorage under `umzimba.`.
+- Raise `?v=` on every CSS and JS link in `index.html` when changing files.
 
-## Tech rules
+## Rules
+- Exercise text and drawings are original. Do not copy from MuscleWiki or other sites, and do not use the
+  Free Exercise DB photos (their ownership is unclear).
+- Every muscle needs at least one body weight exercise. Never show an exercise the chosen equipment cannot do.
+- No invented reviews, numbers or qualifications. Accessible: keyboard use, visible focus, reduced motion, AA contrast.
+- Check 375, 768 and 1280 px wide. If `innerWidth` is larger than the phone width, something is overflowing.
 
-- Plain **HTML, CSS and vanilla JavaScript only**. No frameworks, no npm, no build step.
-  The site must work by opening `index.html` directly and on GitHub Pages as-is.
-- All paths must be **relative** (`css/styles.css`, not `/css/styles.css`), because
-  GitHub Pages serves project sites from a subfolder (`username.github.io/repo-name/`).
-- Theme the site through the CSS custom properties at the top of `css/styles.css`
-  (`--color-*`, `--font-*`). Don't hard-code colors elsewhere.
-- Keep `.nojekyll` in the root so GitHub Pages serves files untouched.
-- Images go in `assets/img/`. Use compressed `.webp` or `.jpg`, max ~300 KB each,
-  and always set `width`, `height`, `alt` and `loading="lazy"` (except the hero image).
-- No external dependencies except Google Fonts (already wired up in `index.html`).
-
-## Design and quality bar
-
-- **Mobile-first.** Check every section at 375px wide before calling it done.
-- Accessible: semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1`,
-  logical heading order, visible focus states, color contrast at WCAG AA or better,
-  and the mobile menu must work with keyboard and screen readers.
-- Fast: no heavy animation libraries; respect `prefers-reduced-motion`.
-- Make it look specific to this business. Avoid generic stock-template layouts:
-  pick a layout, imagery style and typography that suit the brand.
-
-## Honesty rules (important)
-
-- This is a **demo**. Keep the "Concept preview" banner and the `noindex` meta tag
-  and `robots.txt` until the client signs and the site goes live.
-- **Never invent** reviews, testimonials, awards, prices, staff names, certifications
-  or statistics. Use clearly marked placeholders (e.g. `[Customer review here]`) or
-  only real, public information the business has published.
-- Only use the business's logo or photos if they're publicly available and it's
-  clear this is a concept for them; otherwise use neutral placeholder images.
-
-## Contact form
-
-The contact section uses `mailto:` and `tel:` links by default (no backend on
-GitHub Pages). If a working form is wanted later, use a hosted form service
-(e.g. Formspree or Netlify Forms) and note it in the README.
-
-## Git workflow
-
-- Commit in small, descriptive steps (e.g. "Add services section with 6 cards").
-- Push to `main`; GitHub Pages deploys from `main` / root.
-- Before pushing, re-check: relative paths, no console errors, mobile layout, banner present.
-
-## Going live (when a client signs)
-
-1. Remove the demo banner (`.demo-banner` in `index.html`).
-2. Remove `<meta name="robots" content="noindex, nofollow">` and update `robots.txt`
-   to allow crawling, and add a `sitemap.xml`.
-3. Replace all placeholders with real, client-approved content.
-4. Set the canonical URL, Open Graph tags and favicon for the real domain.
-5. Move hosting if desired (Netlify / Vercel / Cloudflare Pages connect to this repo).
+## Going live
+Only when the user asks: remove the `noindex` tag, open up `robots.txt`, add a sitemap and canonical address.

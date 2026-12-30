@@ -3,188 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>Umzimba | Free exercise finder: tap a muscle, see how to train it</title>
+  <meta name="description" content="Tap a muscle, choose the equipment you have and see exercises with moving illustrations and simple steps. Free, with no account.">
 
-  <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
+  <!-- Keeps the site out of search engines until launch. Remove when going live. -->
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3fd1">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="Umzimba: free exercise finder">
+  <meta property="og:description" content="Tap a muscle, choose the equipment you have and see how to train it.">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=1">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#results">Skip to exercises</a>
 
-  <!-- DEMO ONLY: remove when the client signs -->
-  <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
+  <div class="app">
+    <header class="court">
+      <svg class="lines" viewBox="0 0 480 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="l1" d="M-20 640H500M240 640V920"/><circle class="l1" cx="240" cy="640" r="120"/>
+        <path class="l3" d="M500 200C300 220 300 520 500 540"/>
+      </svg>
+      <div class="court-top">
+        <p class="wordmark">Umzimba</p>
+        <button type="button" class="saved-btn" id="saved-btn" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+      </div>
+      <h1>Tap a muscle to see how to train it</h1>
+
+      <div class="maps" id="maps" aria-hidden="true">
+        <figure><div id="map-front"></div><figcaption>Front</figcaption></figure>
+        <figure><div id="map-back"></div><figcaption>Back</figcaption></figure>
+      </div>
+      <div class="map-foot">
+        <p class="map-label" id="map-label" aria-hidden="true"></p>
+        <div class="seg seg-dark" role="group" aria-label="Body shown">
+          <button type="button" data-body="female">Female</button>
+          <button type="button" data-body="male">Male</button>
+        </div>
+      </div>
+      <div class="muscles" id="muscles" role="group" aria-label="Choose a muscle"></div>
+    </header>
+
+    <main id="results" tabindex="-1">
+      <section class="filters" aria-label="Filters">
+        <fieldset>
+          <legend>What do you have?</legend>
+          <div class="chips" id="equip"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Level</legend>
+          <div class="seg" id="level"></div>
+        </fieldset>
+      </section>
+
+      <div class="results-head">
+        <h2 id="results-title">All exercises</h2>
+        <button type="button" class="link-btn" id="reset" hidden>Clear choices</button>
+      </div>
+      <p class="results-note" id="results-note" role="status"></p>
+      <div id="list"></div>
+      <noscript><p>Umzimba needs JavaScript to draw the body map and the exercises. Please turn it on and reload.</p></noscript>
+
+      <footer>
+        <p><strong>Train safely.</strong> This is general information, not medical advice, and a qualified trainer has not reviewed it yet. If you are injured, pregnant or have a health condition, speak to a professional first. Stop if something hurts.</p>
+        <p>Umzimba means "body" in isiZulu. Your equipment and saved exercises stay on this device. Body map outlines are adapted from <a href="https://github.com/HichamELBSI/react-native-body-highlighter">react-native-body-highlighter</a> (<a href="assets/LICENSE-body-map.txt">MIT licence</a>).</p>
+      </footer>
+    </main>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
-          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
-        </ul>
-      </nav>
+  <dialog id="detail" aria-labelledby="d-name">
+    <div class="d-bar">
+      <button type="button" class="d-close" id="d-close"><span aria-hidden="true">&larr;</span> Back</button>
+      <button type="button" class="d-save" id="d-save" aria-pressed="false">Save</button>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
-          </div>
-        </div>
-        <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
+    <div class="d-body">
+      <div class="d-stage">
+        <div id="d-fig"></div>
+        <div class="seg" role="group" aria-label="Illustration">
+          <button type="button" data-show="start">Start</button>
+          <button type="button" data-show="play">Play</button>
+          <button type="button" data-show="end">Finish</button>
         </div>
       </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
-        </div>
-        <ul class="card-grid">
-          <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-        </ul>
+      <div class="d-text">
+        <h2 id="d-name" tabindex="-1"></h2>
+        <p class="d-meta" id="d-meta"></p>
+        <dl class="d-muscles" id="d-muscles"></dl>
+        <h3>How to do it</h3>
+        <ol id="d-steps"></ol>
+        <div class="d-tip"><h3>Watch out for</h3><p id="d-tip"></p></div>
       </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section section-alt" id="about">
-      <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
-        <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
-        </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section cta" id="contact">
-      <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
-          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
     </div>
-  </footer>
+  </dialog>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/body-paths.js?v=1"></script>
+  <script src="js/figure.js?v=1"></script>
+  <script src="js/exercises.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
 </body>
 </html>
